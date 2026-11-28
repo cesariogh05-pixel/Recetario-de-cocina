@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "../base/supabase";
 import { obtenerCategorias } from "../actions/recetasAction";
 import TarjetaReceta from "../componentes/tarjetaReceta";
+import { agregarValoraciones } from "../base/valoraciones";
 
 // =========================
 // CONFIGURACIÓN DE CATEGORÍAS
@@ -303,23 +304,27 @@ export default function Favoritos() {
 
         if (error) throw error;
 
-        const recetasGuardadas = (data || [])
-          .filter((item) => item.recetas)
-          .map((item) => ({
-            ...item.recetas,
-            id_favorito: item.id_favorito,
-            fecha_favorito: item.fecha,
-          }));
+const recetasGuardadas = (data || [])
+  .filter((item) => item.recetas)
+  .map((item) => ({
+    ...item.recetas,
+    id_favorito: item.id_favorito,
+    fecha_favorito: item.fecha,
+  }));
 
-        if (
-          activo &&
-          actual === solicitud &&
-          version === versionRef.current
-        ) {
+// Incorporar las valoraciones
+const recetasConValoraciones = await agregarValoraciones(
+  supabase,
+  recetasGuardadas
+);
 
-          setGuardadas(recetasGuardadas);
-
-        }
+if (
+  activo &&
+  actual === solicitud &&
+  version === versionRef.current
+) {
+  setGuardadas(recetasConValoraciones);
+}
 
       } catch (err) {
 

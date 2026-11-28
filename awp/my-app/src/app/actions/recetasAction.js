@@ -7,6 +7,7 @@ import {
   tiempoATexto,
   consejosALista,
 } from "../base/formatoReceta";
+import { agregarValoraciones } from "../base/valoraciones";
 
 // Obtener todas las recetas
 export async function obtenerRecetas() {
@@ -32,7 +33,10 @@ export async function obtenerRecetas() {
     throw new Error("No se pudieron obtener las recetas.");
   }
 
-  return data || [];
+  return await agregarValoraciones(
+  supabase,
+  data || []
+);
 }
 
 // Recetas para Explorar: catálogo + recetas públicas de la comunidad
@@ -62,7 +66,10 @@ export async function obtenerRecetasExplorar() {
     throw new Error("No se pudieron obtener las recetas.");
   }
 
-  return data || [];
+  return await agregarValoraciones(
+  supabase,
+  data || []
+);
 }
 
 // Obtener todas las categorías
@@ -84,7 +91,10 @@ export async function obtenerCategorias() {
   }
   console.log("Categorías de Supabase:", data);
 
-  return data || [];
+  return await agregarValoraciones(
+  supabase,
+  data || []
+);
 }
 
 // =========================
@@ -99,6 +109,7 @@ export async function obtenerRecetaPorId(idReceta) {
     .select(`
       id_receta,
       id_categoria,
+      id_usuario,
       nombre,
       descripcion,
       imagen,
@@ -108,6 +119,8 @@ export async function obtenerRecetaPorId(idReceta) {
       ingredientes,
       instrucciones,
       consejos,
+      autor_nombre,
+      fecha_creacion,
       categorias (
         nombre
       )
@@ -156,7 +169,10 @@ export async function obtenerRecetasRecomendadas(idCategoria, idReceta) {
     throw new Error("No se pudieron obtener las recetas recomendadas.");
   }
 
-  return data || [];
+  return await agregarValoraciones(
+  supabase,
+  data || []
+);
 }
 
 // =========================

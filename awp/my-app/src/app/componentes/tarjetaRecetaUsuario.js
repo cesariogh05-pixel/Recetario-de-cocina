@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import ValoracionReceta from "./ValoracionReceta";
 
 // =========================
 // FORMATO DEL TIEMPO
@@ -126,9 +127,19 @@ export default function TarjetaRecetaUsuario({
 
       <div className="flex flex-1 flex-col p-5">
 
-        <span className="mb-1 text-xs font-bold uppercase tracking-wider text-[#B56A35]">
-          {nombreCategoria}
-        </span>
+{/* CATEGORÍA Y VALORACIÓN */}
+<div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+
+  <span className="text-xs font-bold uppercase tracking-wider text-[#B56A35]">
+    {nombreCategoria}
+  </span>
+
+  <ValoracionReceta
+    promedio={receta.promedio}
+    totalValoraciones={receta.total_valoraciones}
+  />
+
+</div>
 
         <h3 className="titulo mb-2 text-2xl text-[#44291E]">
           {receta.nombre}

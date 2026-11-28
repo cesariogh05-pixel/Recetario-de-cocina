@@ -14,6 +14,7 @@ import { createClient } from "../base/supabase";
 import { esAdmin } from "../base/admin";
 import TarjetaReceta from "../componentes/tarjetaReceta";
 import FormularioReceta from "../componentes/FormularioReceta";
+import OpinionesReceta from "../componentes/OpinionesReceta";
 
 import {
   obtenerRecetaPorId,
@@ -223,8 +224,10 @@ function DetalleReceta() {
   );
 
   // Estados de la receta
-
   const [receta, setReceta] = useState(null);
+
+  // Valoración general de la receta
+const [valoracion, setValoracion] = useState(null);
 
   const [recomendadas, setRecomendadas] =
     useState([]);
@@ -274,6 +277,71 @@ function DetalleReceta() {
   const versionRef = useRef(0);
 
   // =========================
+// ESTRELLAS DE VALORACIÓN
+// =========================
+
+function EstrellasValoracion({ promedio = 0 }) {
+  const valor = Math.max(0, Math.min(5, promedio));
+
+  return (
+    <div
+      className="flex items-center gap-0.5"
+      aria-hidden="true"
+    >
+      {[1, 2, 3, 4, 5].map((numero) => {
+        const relleno = Math.max(
+          0,
+          Math.min(1, valor - (numero - 1))
+        ) * 100;
+
+        return (
+          <span
+            key={numero}
+            className="relative inline-flex h-5 w-5 shrink-0"
+          >
+            {/* Estrella sin relleno */}
+
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#C99243"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            >
+              <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1Z" />
+            </svg>
+
+            {/* Relleno según el promedio */}
+
+            <span
+              className="absolute left-0 top-0 h-full overflow-hidden"
+              style={{
+                width: `${relleno}%`,
+              }}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="#C99243"
+                stroke="#C99243"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+                className="max-w-none"
+              >
+                <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1Z" />
+              </svg>
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+  // =========================
   // DETECTAR ADMINISTRADOR
   // =========================
 
@@ -316,6 +384,7 @@ function DetalleReceta() {
 
     if (!esRecarga) {
       setReceta(null);
+      setValoracion(null);
       setRecomendadas([]);
       setError("");
       setIngredientesMarcados([]);
@@ -1019,26 +1088,108 @@ function DetalleReceta() {
 
             <div>
 
-              <Link
-                href={`/explorar?categoria=${receta.id_categoria}`}
-                className="mb-4 inline-block rounded-full bg-[#EAD9C5] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#805039] hover:bg-[#E0C9AF]"
-              >
+{/* =========================
+    CATEGORÍA Y VALORACIÓN
+========================= */}
 
-                {nombreCategoria}
+<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
 
-              </Link>
+  {/* Categoría */}
 
-              <h1 className="titulo mb-5 text-4xl font-bold leading-tight text-[#5A3322] lg:text-5xl">
+  <Link
+    href={`/explorar?categoria=${receta.id_categoria}`}
+    className="inline-block rounded-full bg-[#EAD9C5] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#805039] transition-colors hover:bg-[#E0C9AF]"
+  >
+    {nombreCategoria}
+  </Link>
+
+  {/* Valoración general */}
+
+  {valoracion !== null && (
+    <button
+      type="button"
+      onClick={() => {
+        document
+          .getElementById("opiniones")
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+      }}
+      aria-label={
+        valoracion.totalOpiniones > 0
+          ? `${valoracion.promedio.toFixed(1)} de 5 estrellas. ${valoracion.totalOpiniones} valoraciones. Ver opiniones.`
+          : "Sin valoraciones. Ver opiniones."
+      }
+      className="group ml-auto flex cursor-pointer items-center gap-2"
+    >
+      <EstrellasValoracion
+        promedio={valoracion.promedio}
+      />
+
+      {valoracion.totalOpiniones > 0 ? (
+        <>
+          <span className="text-sm font-bold text-[#603B2A]">
+            {valoracion.promedio.toFixed(1)}
+          </span>
+
+          <span className="text-xs text-[#927054] group-hover:underline">
+            ({valoracion.totalOpiniones})
+          </span>
+        </>
+      ) : (
+        <span className="text-xs text-[#927054] group-hover:underline">
+          Sin valoraciones
+        </span>
+      )}
+    </button>
+  )}
+
+</div>
+
+              <h1 className="titulo mb-1 text-4xl font-bold leading-tight text-[#5A3322] lg:text-5xl">
 
                 {receta.nombre}
 
               </h1>
+              {/* AUTOR Y FECHA */}
 
-              <p className="mb-7 text-base leading-relaxed text-[#765D4E]">
+<div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[#927054]">
 
-                {receta.descripcion}
+  <span>
+    Por{" "}
+    <span className="font-semibold text-[#805039]">
+      {receta.autor_nombre?.trim() ||
+        (receta.id_usuario
+          ? "Usuario de Mi Sabor"
+          : "Mi Sabor")}
+    </span>
+  </span>
 
-              </p>
+  {receta.fecha_creacion && (
+    <>
+      <span className="text-[#B79A7B]">·</span>
+
+      <time dateTime={receta.fecha_creacion}>
+  {new Date(receta.fecha_creacion)
+    .toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "America/Mexico_City",
+    })
+    .replace(/\./g, "")
+    .replace(/(\d{4})$/, ", $1")}
+</time>
+    </>
+  )}
+
+</div>
+
+<p className="mb-7 text-left md:text-justify text-base leading-relaxed text-[#765D4E]">
+  {receta.descripcion}
+</p>
+
 
               {/* =========================
                   CARACTERÍSTICAS
@@ -1736,6 +1887,16 @@ function DetalleReceta() {
         </section>
 
       )}
+
+      {/* =========================
+        COMENTARIOS Y VALORACIONES
+      ========================= */}
+<OpinionesReceta
+  key={receta.id_receta}
+  idReceta={receta.id_receta}
+  onValoracionChange={setValoracion}
+/>
+
 
       <FormularioReceta
         abierto={formularioAbierto}

@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "../base/supServer";
+import { agregarValoraciones } from "../base/valoraciones";
 import {
   DIFICULTADES,
   tiempoATexto,
@@ -219,7 +220,8 @@ export async function obtenerMisRecetas() {
     throw new Error("No se pudieron obtener tus recetas.");
   }
 
-  return data || [];
+  // Incorporar las valoraciones de las recetas
+  return await agregarValoraciones(supabase, data || []);
 }
 
 // =========================
@@ -241,7 +243,8 @@ export async function obtenerRecetasComunidad() {
     throw new Error("No se pudieron obtener las recetas de la comunidad.");
   }
 
-  return data || [];
+  // Incorporar las valoraciones de las recetas
+  return await agregarValoraciones(supabase, data || []);
 }
 
 // =========================
