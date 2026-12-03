@@ -1211,21 +1211,94 @@ export default function Explorar() {
 
         )}
 
-        {cargando ? (
+{cargando ? (
 
-          <div className="px-8 py-16 text-center">
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
-            <p
-              className={`text-2xl text-[#8C6D53] ${fraunces.className}`}
-            >
+    {Array.from({ length: 6 }).map((_, index) => (
 
-              Cargando recetas...
+      <article
+        key={index}
+        className="flex flex-col overflow-hidden rounded-[22px] border border-[#E9DFD0] bg-[#FFFDF9] shadow-sm"
+      >
 
-            </p>
+        {/* IMAGEN */}
+        <div className="relative h-[185px] overflow-hidden bg-[#F4EADB]">
+          <div className="skeleton-brillo absolute inset-0" />
+        </div>
+
+        {/* INFORMACIÓN */}
+        <div className="flex flex-1 flex-col p-5">
+
+          {/* CATEGORÍA Y VALORACIÓN */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+
+            <div className="relative h-3 w-24 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
 
           </div>
 
-        ) : error ? (
+          {/* NOMBRE */}
+          <div className="mb-3 space-y-2">
+
+            <div className="relative h-6 w-4/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-6 w-2/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* DESCRIPCIÓN */}
+          <div className="mb-5 space-y-2">
+
+            <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-4/5 overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* CARACTERÍSTICAS */}
+          <div className="mb-5 flex items-center justify-between gap-2 border-t border-[#EFE6D5] pt-4">
+
+            {[1, 2, 3].map((item) => (
+
+              <div
+                key={item}
+                className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]"
+              >
+                <div className="skeleton-brillo absolute inset-0" />
+              </div>
+
+            ))}
+
+          </div>
+
+          {/* BOTÓN VER RECETA */}
+          <div className="relative h-11 w-full overflow-hidden rounded-full bg-[#805039]/25">
+            <div className="skeleton-brillo absolute inset-0" />
+          </div>
+
+        </div>
+
+      </article>
+
+    ))}
+
+  </div>
+
+) : error ? (
 
           <div className="rounded-2xl border border-[#EFE6D5] bg-[#FFFDF9] px-8 py-16 text-center">
 

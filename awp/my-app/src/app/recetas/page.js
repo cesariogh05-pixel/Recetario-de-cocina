@@ -652,102 +652,125 @@ const editarReceta = (receta) => {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col">
 
-      {/* =========================
-          ENCABEZADO
-      ========================= */}
+{/* =========================
+    ENCABEZADO
+========================= */}
 
-      <section className="relative isolate z-0 overflow-hidden bg-[#F3EBDA] px-8 pt-16 pb-20 text-center md:pt-20 md:pb-24">
+<section className="relative isolate z-0 overflow-hidden bg-[#8B573D] px-8 pt-16 pb-20 text-center md:pt-20 md:pb-20">
 
-        {/* FONDO ILUSTRADO */}
+{/* LÍNEAS DECORATIVAS LATERALES DEL BANNER */}
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-y-5 left-5 z-10 w-px bg-gradient-to-b from-transparent via-[#F6DFA0]/80 to-transparent md:inset-y-8 md:left-10"
+/>
 
-        <div
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-y-5 right-5 z-10 w-px bg-gradient-to-b from-transparent via-[#F6DFA0]/80 to-transparent md:inset-y-8 md:right-10"
+/>
+
+  {/* FONDO ILUSTRADO */}
+
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 bg-repeat opacity-[0.15]"
+    style={{
+      backgroundImage: "url('/fondo explorar.png')",
+      backgroundSize: "900px",
+      backgroundPosition: "center",
+      mixBlendMode: "multiply",
+    }}
+  />
+
+  {/* CONTENIDO DEL BANNER */}
+
+  <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-4">
+
+<div className="mb-2 flex items-center justify-center gap-4 md:gap-6">
+
+  <div aria-hidden="true" className="flex items-center">
+    <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#F6DFA0]/80 sm:w-16 md:w-24" />
+    <span className="h-[5px] w-[5px] rotate-45 bg-[#F6DFA0]/80" />
+  </div>
+
+  <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F6DFA0] md:text-sm">
+    MIS RECETAS
+  </p>
+
+  <div aria-hidden="true" className="flex items-center">
+    <span className="h-[5px] w-[5px] rotate-45 bg-[#F6DFA0]/80" />
+    <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#F6DFA0]/80 sm:w-16 md:w-24" />
+  </div>
+
+</div>
+
+    <h1 className="titulo text-5xl leading-tight text-[#FFF8ED] m-0">
+      Guarda las recetas que te hacen feliz
+    </h1>
+
+    <p className="text-lg text-[#F8EAD9] mb-2">
+      Añade tus propias recetas y decide si son solo para ti
+      o si quieres compartirlas con la comunidad.
+    </p>
+
+    <div className="flex flex-wrap items-center justify-center gap-3">
+
+      <button
+        type="button"
+        onClick={nuevaReceta}
+        className="flex cursor-pointer items-center gap-2 rounded-full bg-[#F6DFA0] px-7 py-3.5 font-semibold text-[#603D2B] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EBC879]"
+      >
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-repeat opacity-[0.10]"
-          style={{
-            backgroundImage: "url('/fondo explorar.png')",
-            backgroundSize: "900px",
-            backgroundPosition: "center",
-          }}
-        />
-
-        {/* CONTENIDO DEL BANNER */}
-
-        <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-4">
-
-          <p className="text-xs font-bold tracking-widest text-[#8C6D53] uppercase">
-            RECETAS
-          </p>
-
-          <h1 className="titulo text-5xl leading-tight text-[var(--foreground)] m-0">
-            Guarda las recetas
-            <br />
-            que te hacen feliz
-          </h1>
-
-          <p className="text-lg text-[#6B5B4F] mb-2">
-            Añade tus propias recetas y decide si son solo para ti
-            o si quieres compartirlas con la comunidad.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-
-            <button
-              type="button"
-              onClick={nuevaReceta}
-              className="flex cursor-pointer items-center gap-2 rounded-full bg-[#805039] px-7 py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#603B2A]"
-            >
-              <svg
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 5v14" />
-                <path d="M5 12h14" />
-              </svg>
-
-              Añadir receta
-
-            </button>
-
-            {soyAdmin && (
-              <button
-                type="button"
-                onClick={nuevaRecetaCatalogo}
-                className="flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#805039] bg-[#FFFDF8] px-6 py-3 font-semibold text-[#805039] shadow-sm transition-colors hover:bg-[#F0E5D5]"
-              >
-                + Añadir al catálogo (Admin)
-              </button>
-            )}
-
-          </div>
-
-        </div>
-
-        {/* EFECTO ONDULADO INFERIOR */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-px"
         >
-          <svg
-            viewBox="0 0 1440 40"
-            preserveAspectRatio="none"
-            className="block h-[25px] w-full"
-          >
-            <path
-              d="M0,20 C240,60 480,-10 720,20 C960,50 1200,-5 1440,20 L1440,40 L0,40 Z"
-              fill="var(--background)"
-            />
-          </svg>
-        </div>
+          <path d="M12 5v14" />
+          <path d="M5 12h14" />
+        </svg>
 
-      </section>
+        Añadir receta
+      </button>
+
+      {soyAdmin && (
+        <button
+          type="button"
+          onClick={nuevaRecetaCatalogo}
+          className="flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#F4D58A] bg-transparent px-6 py-3 font-semibold text-[#FFF8ED] shadow-sm transition-colors hover:bg-[#603D2B]"
+        >
+          + Añadir al catálogo (Admin)
+        </button>
+      )}
+
+    </div>
+
+  </div>
+
+  {/* EFECTO ONDULADO INFERIOR */}
+
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-x-0 -bottom-px"
+  >
+    <svg
+      viewBox="0 0 1440 40"
+      preserveAspectRatio="none"
+      className="block h-[25px] w-full"
+    >
+      <path
+        d="M0,20 C240,60 480,-10 720,20 C960,50 1200,-5 1440,20 L1440,40 L0,40 Z"
+        fill="var(--background)"
+      />
+    </svg>
+  </div>
+
+</section>
 
       {/* =========================
           CONTENIDO PRINCIPAL
@@ -1043,17 +1066,98 @@ const editarReceta = (receta) => {
             CONTENIDO
         ========================= */}
 
-        {cargando || cargandoSesion ? (
 
-          <div className="text-center py-16 px-8">
+{cargando || cargandoSesion ? (
 
-            <p className="titulo text-2xl text-[#8C6D53]">
-              Cargando recetas...
-            </p>
+  /* TARJETAS DE CARGA DE RECETAS */
+
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+    {Array.from({ length: 6 }).map((_, index) => (
+
+      <article
+        key={index}
+        className="flex flex-col overflow-hidden rounded-[22px] border border-[#E9DFD0] bg-[#FFFDF9] shadow-sm"
+      >
+
+        {/* IMAGEN */}
+        <div className="relative h-[185px] overflow-hidden bg-[#F4EADB]">
+          <div className="skeleton-brillo absolute inset-0" />
+        </div>
+
+        {/* INFORMACIÓN */}
+        <div className="flex flex-1 flex-col p-5">
+
+          {/* CATEGORÍA Y VALORACIÓN */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+
+            <div className="relative h-3 w-24 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
 
           </div>
 
-        ) : tabActiva === "mias" && !usuario ? (
+          {/* NOMBRE */}
+          <div className="mb-3 space-y-2">
+
+            <div className="relative h-6 w-4/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-6 w-2/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* DESCRIPCIÓN */}
+          <div className="mb-5 space-y-2">
+
+            <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-4/5 overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* CARACTERÍSTICAS */}
+          <div className="mb-5 flex items-center justify-between gap-2 border-t border-[#EFE6D5] pt-4">
+
+            {[1, 2, 3].map((item) => (
+
+              <div
+                key={item}
+                className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]"
+              >
+                <div className="skeleton-brillo absolute inset-0" />
+              </div>
+
+            ))}
+
+          </div>
+
+          {/* BOTÓN INFERIOR */}
+          <div className="relative h-11 w-full overflow-hidden rounded-full bg-[#805039]/25">
+            <div className="skeleton-brillo absolute inset-0" />
+          </div>
+
+        </div>
+
+      </article>
+
+    ))}
+
+  </div>
+
+) : tabActiva === "mias" && !usuario ? (
+
 
           <div className="text-center py-16 px-8 bg-[#FFFDF9] rounded-2xl border border-[#EFE6D5]">
 

@@ -148,56 +148,94 @@ export default function Favoritos() {
   const versionRef = useRef(0);
   const ocupadoRef = useRef(false);
 
+  
   // =========================
   // DETECTAR SESIÓN
   // =========================
 
   useEffect(() => {
 
+    let activo = true;
+    let eventoAuthRecibido = false;
+
+    const aplicarSesion = (sesion) => {
+
+      const nuevoUsuario = sesion?.user ?? null;
+      const nuevoId = nuevoUsuario?.id ?? null;
+
+      // Solo reiniciar los datos cuando cambia el usuario
+      if (nuevoId !== usuarioRef.current) {
+
+        versionRef.current++;
+
+        usuarioRef.current = nuevoId;
+
+        setGuardadas([]);
+        setListo(!nuevoId);
+        setError("");
+        setErrorAccion("");
+
+        // Restablecer filtros
+        setCategoria("Todas");
+        setBusqueda("");
+        setDificultad("Todas");
+        setPorciones("Todas");
+        setOrden("nombre");
+
+      }
+
+      setUsuario(nuevoUsuario);
+      setCargandoSesion(false);
+
+    };
+
+    // Escuchar cambios de autenticación
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(
       (evento, sesion) => {
 
-        const nuevoUsuario = sesion?.user ?? null;
-        const nuevoId = nuevoUsuario?.id ?? null;
-
-        if (
-          evento === "INITIAL_SESSION" ||
-          nuevoId !== usuarioRef.current
-        ) {
-
-          versionRef.current++;
-
-          usuarioRef.current = nuevoId;
-
-          setGuardadas([]);
-          setListo(!nuevoId);
-          setError("");
-          setErrorAccion("");
-
-          // Restablecer todos los filtros
-
-          setCategoria("Todas");
-          setBusqueda("");
-          setDificultad("Todas");
-          setPorciones("Todas");
-          setOrden("nombre");
-
-        }
-
-        setUsuario(nuevoUsuario);
-        setCargandoSesion(false);
+        eventoAuthRecibido = true;
+        aplicarSesion(sesion);
 
       }
     );
 
+    // Recuperar la sesión inicial
+    supabase.auth.getSession()
+      .then(({ data, error }) => {
+
+        if (!activo || eventoAuthRecibido) return;
+
+        if (error) throw error;
+
+        aplicarSesion(data.session);
+
+      })
+      .catch((err) => {
+
+        console.error(
+          "Error al recuperar la sesión:",
+          err
+        );
+
+        if (activo && !eventoAuthRecibido) {
+          setCargandoSesion(false);
+        }
+
+      });
+
     return () => {
+
+      activo = false;
       versionRef.current++;
+
       subscription.unsubscribe();
+
     };
 
   }, [supabase]);
+
 
   // =========================
   // CARGAR CATEGORÍAS
@@ -650,229 +688,218 @@ if (
 
     <div className="min-h-screen bg-[#FAF6EA] text-[#3B2A1A]">
 
-      {/* =========================
-          PORTADA DE FAVORITOS
-      ========================= */}
 
-      <section
-        className="relative bg-[#F8EAD9] bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/banner-favoritos.png')",
-        }}
-      >
 
-        <div className="mx-auto flex min-h-[375px] max-w-6xl items-center px-6 py-12 md:min-h-[390px]">
 
-          <div className="relative w-full max-w-[490px]">
+{/* =========================
+    PORTADA DE FAVORITOS
+========================= */}
 
-            {/* =========================
-                MARCADOR CON CORAZÓN
-            ========================= */}
+<section className="relative isolate overflow-hidden bg-[#FBF6E9]">
 
-            <div className="mb-4 flex items-center gap-3">
+  {/* FONDO DECORATIVO */}
+  <div
+    aria-hidden="true"
+    className="absolute inset-0"
+    style={{
+      backgroundImage: "url('/fav2.png')",
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
+    }}
+  />
 
-              <svg
-                width="28"
-                height="36"
-                viewBox="0 0 32 42"
+  {/* UNIFICAR EL TONO CON LA PÁGINA */}
+  <div
+    className="absolute inset-0 bg-[#FBF6E9]/40"
+    aria-hidden="true"
+  />
+
+  {/* TRANSICIÓN INFERIOR */}
+  <div
+    className="absolute inset-x-1 bottom-0 h-6"
+    style={{
+      background: "linear-gradient(to bottom, transparent, #FBF6E9)",
+    }}
+    aria-hidden="true"
+  />
+
+  {/* SUAVIZADO CENTRAL MUY SUTIL */}
+  <div
+    aria-hidden="true"
+    className="absolute inset-0"
+    style={{
+      background: `
+        radial-gradient(
+          ellipse 48% 65% at center,
+          rgba(255, 248, 237, 0.76) 0%,
+          rgba(255, 248, 237, 0.48) 45%,
+          rgba(255, 248, 237, 0) 100%
+        )
+      `,
+    }}
+  />
+
+
+  {/* CONTENIDO */}
+  <div className="relative z-10 mx-auto flex min-h-[500px] max-w-6xl items-center justify-center px-6 py-16 md:min-h-[550px]">
+
+    <div className="relative flex w-full max-w-[780px] flex-col items-center text-center">
+
+
+
+{/* MARCADOR CON LÍNEAS DECORATIVAS */}
+<div className="mb-5 flex flex-col items-center">
+
+  {/* LÍNEAS E ICONO */}
+  <div className="flex items-center justify-center gap-4 md:gap-6">
+
+    {/* LÍNEA IZQUIERDA */}
+    <div aria-hidden="true" className="flex items-center">
+      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#B88965]/80 sm:w-16 md:w-24" />
+      <span className="h-[5px] w-[5px] rotate-45 bg-[#DDA85F]" />
+    </div>
+
+    {/* MARCADOR */}
+    <svg
+      width="27"
+      height="35"
+      viewBox="0 0 32 42"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 1H28C29.7 1 31 2.4 31 4V40L16 31L1 40V4C1 2.4 2.3 1 4 1Z"
+        fill="#A85E3D"
+      />
+      <path
+        d="M16 23L10 17C5 12 12 7 16 12C20 7 27 12 22 17L16 23Z"
+        fill="#FFF8ED"
+      />
+    </svg>
+
+    {/* LÍNEA DERECHA */}
+    <div aria-hidden="true" className="flex items-center">
+      <span className="h-[5px] w-[5px] rotate-45 bg-[#DDA85F]" />
+      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#B88965]/80 sm:w-16 md:w-24" />
+    </div>
+
+  </div>
+
+  {/* TEXTO */}
+  <p className="mt-3 text-xs font-bold uppercase tracking-[0.22em] text-[#75472E]">
+    Tus recetas guardadas
+  </p>
+
+</div>
+
+      {/* TÍTULO */}
+      <div className="relative w-full">
+        <h1 className="titulo mb-7 text-4xl leading-[1.08] text-[#75472E] sm:text-[46px] md:text-[60px]">
+          Un rincón para
+          <br />
+
+          <span className="relative inline-block">
+            tus favoritos
+
+            <svg
+              viewBox="0 0 320 15"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute -bottom-2 left-0 h-[11px] w-full"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 10C73 1 178 1 285 5Q304 6 316 2"
                 fill="none"
-                className="shrink-0"
-                aria-hidden="true"
-              >
+                stroke="#DDA85F"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+          {" "}♡
+        </h1>
+      </div>
 
-                <path
-                  d="M4 1H28C29.7 1 31 2.4 31 4V40L16 31L1 40V4C1 2.4 2.3 1 4 1Z"
-                  fill="#CE7951"
-                />
+      {/* DESCRIPCIÓN */}
+      <p className="mb-7 max-w-[610px] text-base leading-relaxed text-[#765B49] md:text-lg">
+        Todas esas recetas que te encantaron, reunidas en un solo lugar.
+      </p>
 
-                <path
-                  d="M16 23L10 17C5 12 12 7 16 12C20 7 27 12 22 17L16 23Z"
-                  fill="#FFF8EB"
-                />
+      {/* BUSCADOR CON FILTROS INTEGRADOS */}
+      <div className="w-full max-w-[650px]">
 
-              </svg>
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            irAFiltros();
+          }}
+          className="flex min-h-[66px] w-full items-center gap-3 rounded-full border border-[#C99B7F] bg-[#FFFCF7]/95 p-1.5 pl-5 shadow-[0_6px_20px_rgba(96,61,43,0.12)] transition-all duration-300 focus-within:border-[#A85E3D] focus-within:ring-4 focus-within:ring-[#DDA85F]/20"
+        >
 
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B16F45]">
+          {/* ICONO DE BÚSQUEDA */}
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#805039"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            className="shrink-0"
+            aria-hidden="true"
+          >
+            <circle cx="10.5" cy="10.5" r="7" />
+            <path d="m16 16 5 5" />
+          </svg>
 
-                Tus recetas guardadas
+          {/* CAMPO DE TEXTO */}
+          <input
+            type="search"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            placeholder="Buscar entre mis recetas guardadas..."
+            aria-label="Buscar recetas guardadas"
+            className="h-full min-w-0 flex-1 bg-transparent px-1 text-sm text-[#593827] outline-none placeholder:text-[#A18A78] md:text-base"
+          />
 
-              </p>
+          {/* BOTÓN DE FILTROS INTEGRADO */}
+          <button
+            type="button"
+            onClick={irAFiltros}
+            title="Ver filtros"
+            aria-label="Ir a los filtros de favoritos"
+            className="flex h-[54px] w-[62px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#75472E] text-[#FFF8ED] shadow-[0_3px_10px_rgba(96,61,43,0.18)] transition-all duration-200 hover:bg-[#8A563A] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDA85F] focus-visible:ring-offset-2"
+          >
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6H7M11 6H21" />
+              <circle cx="9" cy="6" r="2" />
+              <path d="M3 12H13M17 12H21" />
+              <circle cx="15" cy="12" r="2" />
+              <path d="M3 18H7M11 18H21" />
+              <circle cx="9" cy="18" r="2" />
+            </svg>
+          </button>
 
-            </div>
+        </form>
+      </div>
 
-            {/* =========================
-                TÍTULO PRINCIPAL
-            ========================= */}
+    </div>
+  </div>
+</section>
 
-            <div className="relative">
 
-              <h1 className="titulo mb-6 text-4xl leading-[1.15] text-[#75472E] md:text-[54px]">
-
-                Un rincón para
-
-                <br />
-
-                <span className="relative inline-block">
-
-                  tus favoritos
-
-                  {/* SUBRAYADO DORADO */}
-
-                  <svg
-                    viewBox="0 0 320 15"
-                    preserveAspectRatio="none"
-                    className="pointer-events-none absolute -bottom-2 left-0 h-[11px] w-full"
-                    aria-hidden="true"
-                  >
-
-                    <path
-                      d="M4 10C73 1 178 1 285 5Q304 6 316 2"
-                      fill="none"
-                      stroke="#E7B86F"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-
-                  </svg>
-
-                </span>
-
-                {" "}♡
-
-              </h1>
-
-              {/* DESTELLOS DECORATIVOS */}
-
-              <svg
-                width="36"
-                height="55"
-                viewBox="0 0 48 70"
-                fill="none"
-                className="pointer-events-none absolute -right-1 -top-3 hidden opacity-90 lg:block"
-                aria-hidden="true"
-              >
-
-                <path
-                  d="M17 2C17 16 22 21 32 23C22 25 17 31 17 44C17 31 12 25 2 23C12 21 17 16 17 2Z"
-                  fill="#E9B75E"
-                />
-
-                <path
-                  d="M38 29C38 38 41 41 47 43C41 45 38 48 38 57C38 48 35 45 29 43C35 41 38 38 38 29Z"
-                  fill="#F0CD86"
-                />
-
-                <path
-                  d="M20 48C20 55 23 58 28 59C23 61 20 64 20 70C20 64 17 61 12 59C17 58 20 55 20 48Z"
-                  fill="#E9B75E"
-                />
-
-              </svg>
-
-            </div>
-
-            {/* =========================
-                DESCRIPCIÓN
-            ========================= */}
-
-            <p className="mb-6 max-w-[400px] text-base leading-relaxed text-[#6B5140]">
-
-              Todas esas recetas que te encantaron,
-              reunidas en un solo lugar.
-
-            </p>
-
-            {/* =========================
-                BUSCADOR
-            ========================= */}
-
-            <div className="flex w-full items-center gap-3">
-
-              <form
-                role="search"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  irAFiltros();
-                }}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded-full border border-[#A78169] bg-[#FFFDF9] px-5 py-3 shadow-sm transition-all focus-within:ring-4 focus-within:ring-[#E7B86F]/20"
-              >
-
-                <svg
-                  width="23"
-                  height="23"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#805039"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  className="shrink-0"
-                  aria-hidden="true"
-                >
-
-                  <circle cx="10.5" cy="10.5" r="7" />
-
-                  <path d="m16 16 5 5" />
-
-                </svg>
-
-                <input
-                  type="search"
-                  value={busqueda}
-                  onChange={(e) =>
-                    setBusqueda(e.target.value)
-                  }
-                  placeholder="Buscar entre mis recetas guardadas..."
-                  aria-label="Buscar recetas guardadas"
-                  className="w-full min-w-0 bg-transparent text-sm text-[#593827] outline-none placeholder:text-[#927C6B]"
-                />
-
-              </form>
-
-              {/* BOTÓN AMARILLO DE FILTROS */}
-
-              <button
-                type="button"
-                onClick={irAFiltros}
-                title="Ver filtros"
-                aria-label="Ir a los filtros de favoritos"
-                className="flex h-[49px] w-[55px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#EACB85] bg-[#F6DFA0] text-[#75472E] shadow-sm transition-all duration-200 hover:bg-[#EBC879] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#805039]"
-              >
-
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-
-                  <path d="M3 6H7M11 6H21" />
-
-                  <circle cx="9" cy="6" r="2" />
-
-                  <path d="M3 12H13M17 12H21" />
-
-                  <circle cx="15" cy="12" r="2" />
-
-                  <path d="M3 18H7M11 18H21" />
-
-                  <circle cx="9" cy="18" r="2" />
-
-                </svg>
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
 
       {/* =========================
           CATEGORÍAS
@@ -1357,17 +1384,96 @@ if (
             ESTADOS DE FAVORITOS
         ========================= */}
 
-        {cargandoSesion || !listo ? (
+{cargandoSesion || !listo ? (
 
-          /* CARGANDO FAVORITOS */
+  /* TARJETAS DE CARGA DE FAVORITOS */
 
-          <p className="py-16 text-center text-[#806B5A]">
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
-            Cargando tus favoritos...
+    {Array.from({ length: 6 }).map((_, index) => (
 
-          </p>
+      <article
+        key={index}
+        className="flex flex-col overflow-hidden rounded-[22px] border border-[#E9DFD0] bg-[#FFFDF9] shadow-sm"
+      >
 
-        ) : !usuario ? (
+        {/* IMAGEN */}
+        <div className="relative h-[185px] overflow-hidden bg-[#F4EADB]">
+          <div className="skeleton-brillo absolute inset-0" />
+        </div>
+
+        {/* INFORMACIÓN */}
+        <div className="flex flex-1 flex-col p-5">
+
+          {/* CATEGORÍA Y VALORACIÓN */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+
+            <div className="relative h-3 w-24 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* NOMBRE */}
+          <div className="mb-3 space-y-2">
+
+            <div className="relative h-6 w-4/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-6 w-2/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* DESCRIPCIÓN */}
+          <div className="mb-5 space-y-2">
+
+            <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-4/5 overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* CARACTERÍSTICAS */}
+          <div className="mb-5 flex items-center justify-between gap-2 border-t border-[#EFE6D5] pt-4">
+
+            {[1, 2, 3].map((item) => (
+
+              <div
+                key={item}
+                className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]"
+              >
+                <div className="skeleton-brillo absolute inset-0" />
+              </div>
+
+            ))}
+
+          </div>
+
+          {/* BOTÓN INFERIOR */}
+          <div className="relative h-11 w-full overflow-hidden rounded-full bg-[#805039]/25">
+            <div className="skeleton-brillo absolute inset-0" />
+          </div>
+
+        </div>
+
+      </article>
+
+    ))}
+
+  </div>
+
+) : !usuario ? (
 
           /* =========================
               USUARIO SIN SESIÓN

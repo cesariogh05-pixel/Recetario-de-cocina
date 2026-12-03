@@ -646,40 +646,94 @@ export default function Home() {
 
           {/* ESTADOS DE CARGA */}
 
-          {cargando ? (
+{cargando ? (
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 
-              {[1, 2, 3].map((item) => (
+    {Array.from({ length: 6 }).map((_, index) => (
 
-                <div
-                  key={item}
-                  className="animate-pulse overflow-hidden rounded-[22px] border border-[#E9DFD0] bg-[#FFFDF9]"
-                >
+      <article
+        key={index}
+        className="flex flex-col overflow-hidden rounded-[22px] border border-[#E9DFD0] bg-[#FFFDF9] shadow-sm"
+      >
 
-                  <div className="h-[185px] bg-[#E8DCC8]" />
+        {/* IMAGEN */}
+        <div className="relative h-[185px] overflow-hidden bg-[#F4EADB]">
+          <div className="skeleton-brillo absolute inset-0" />
+        </div>
 
-                  <div className="space-y-4 p-5">
+        {/* INFORMACIÓN */}
+        <div className="flex flex-1 flex-col p-5">
 
-                    <div className="h-3 w-24 rounded bg-[#E8DCC8]" />
+          {/* CATEGORÍA Y VALORACIÓN */}
+          <div className="mb-3 flex items-center justify-between gap-3">
 
-                    <div className="h-6 w-3/4 rounded bg-[#E8DCC8]" />
-
-                    <div className="h-4 w-full rounded bg-[#E8DCC8]" />
-
-                    <div className="h-4 w-2/3 rounded bg-[#E8DCC8]" />
-
-                    <div className="h-10 rounded-full bg-[#E8DCC8]" />
-
-                  </div>
-
-                </div>
-
-              ))}
-
+            <div className="relative h-3 w-24 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
             </div>
 
-          ) : error ? (
+            <div className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* NOMBRE */}
+          <div className="mb-3 space-y-2">
+
+            <div className="relative h-6 w-4/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-6 w-2/5 overflow-hidden rounded-full bg-[#E9DDCF]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* DESCRIPCIÓN */}
+          <div className="mb-5 space-y-2">
+
+            <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+            <div className="relative h-3 w-4/5 overflow-hidden rounded-full bg-[#EEE5DA]">
+              <div className="skeleton-brillo absolute inset-0" />
+            </div>
+
+          </div>
+
+          {/* CARACTERÍSTICAS */}
+          <div className="mb-5 flex items-center justify-between gap-2 border-t border-[#EFE6D5] pt-4">
+
+            {[1, 2, 3].map((item) => (
+
+              <div
+                key={item}
+                className="relative h-3 w-16 overflow-hidden rounded-full bg-[#E9DDCF]"
+              >
+                <div className="skeleton-brillo absolute inset-0" />
+              </div>
+
+            ))}
+
+          </div>
+
+          {/* BOTÓN VER RECETA */}
+          <div className="relative h-11 w-full overflow-hidden rounded-full bg-[#805039]/25">
+            <div className="skeleton-brillo absolute inset-0" />
+          </div>
+
+        </div>
+
+      </article>
+
+    ))}
+
+  </div>
+
+) : error ? (
 
             <div className="rounded-2xl bg-[#FFFDF9] px-6 py-12 text-center">
 
